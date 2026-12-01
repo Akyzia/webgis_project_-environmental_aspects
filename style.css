@@ -407,6 +407,13 @@ main.table-open .ol-scale-line, main.table-open .ol-attribution { bottom: calc(v
     transition: transform 0.25s ease, visibility 0s linear 0.25s;
   }
   aside#panel.open { transform: none; visibility: visible; transition: transform 0.25s ease; }
+  /* no celular, “recolher” (do computador) não vale: quem manda é o botão Camadas e download */
+  body.panel-collapsed aside#panel {
+    transform: translateY(105%);
+    visibility: hidden;
+    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+  }
+  body.panel-collapsed aside#panel.open { transform: none; visibility: visible; transition: transform 0.25s ease; }
   .collapse-btn, .panel-expand { display: none !important; }
   .panel-toggle {
     display: block; position: absolute; z-index: 12;

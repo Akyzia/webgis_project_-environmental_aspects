@@ -1384,6 +1384,13 @@ function setCollapsed(c) {
 }
 $('panel-collapse').addEventListener('click', () => setCollapsed(true));
 $('panel-expand').addEventListener('click', () => setCollapsed(false));
+// Ao trocar entre celular e computador, desfaz o “recolhido” para o painel nunca ficar preso escondido
+window.matchMedia('(max-width: 760px)').addEventListener('change', () => {
+  if (document.body.classList.contains('panel-collapsed')) {
+    document.body.classList.remove('panel-collapsed');
+    $('panel-expand').hidden = true;
+  }
+});
 
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
