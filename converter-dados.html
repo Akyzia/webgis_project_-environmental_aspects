@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Converter dados para o WebGIS</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #121A21; color: #E8EFF3;
+         font-family: "Manrope", "Segoe UI", Roboto, system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+  main { width: min(560px, calc(100% - 32px)); background: #18222B; border: 1px solid rgba(255,255,255,.14);
+         border-radius: 18px; padding: 28px; box-shadow: 0 12px 32px rgba(0,0,0,.38); }
+  h1 { margin: 0 0 10px; font-size: 1.3rem; }
+  p { color: #95A6B0; margin: 0 0 16px; }
+  code { background: #202D37; padding: 1px 5px; border-radius: 4px; color: #E8EFF3; }
+  label.btn { display: inline-block; background: #5ED3BE; color: #0C1A1E; font-weight: 700; padding: 11px 16px;
+              border-radius: 10px; cursor: pointer; }
+  label.btn:focus-within { outline: 2px solid #5ED3BE; outline-offset: 3px; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 6px; }
+  li { background: #202D37; border-radius: 8px; padding: 8px 12px; font-size: .88rem; }
+  li.bad { background: #3A2B19; color: #F7CB91; }
+  .note { margin-top: 18px; font-size: .82rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Converter dados para o WebGIS</h1>
+  <p>Escolha um ou mais arquivos <b>.geojson</b> da pasta <code>dados/</code>. Para cada um, este conversor baixa a versão <b>.js</b>, que o WebGIS usa quando é aberto com duplo clique. Salve os arquivos baixados na mesma pasta <code>dados/</code>.</p>
+  <label class="btn">Escolher arquivos .geojson<input type="file" id="files" accept=".geojson,.json" multiple></label>
+  <ul id="out" aria-live="polite"></ul>
+  <p class="note">Os nomes precisam ser iguais aos do <code>app.js</code>: <code>dados/ROI.geojson</code> vira <code>dados/ROI.js</code>. No site publicado (Netlify, GitHub Pages) os arquivos .js não são necessários, mas também não atrapalham.</p>
+</main>
+<script>
+const out = document.getElementById('out');
+document.getElementById('files').addEventListener('change', async (e) => {
+  for (const file of e.target.files) {
+    const li = document.createElement('li');
+    try {
+      const text = await file.text();
+      JSON.parse(text);
+      const key = 'dados/' + file.name;
+      const js = '(window.WEBGIS_DATA = window.WEBGIS_DATA || {})[' + JSON.stringify(key) + '] = ' + text.trim() + ';\n';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+      a.download = file.name.replace(/\.(geo)?json$/i, '') + '.js';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      li.textContent = file.name + ' → ' + a.download + ' (convertido)';
+    } catch {
+      li.className = 'bad';
+      li.textContent = file.name + ' não é um GeoJSON válido';
+    }
+    out.appendChild(li);
+  }
+  e.target.value = '';
+});
+</script>
+</body>
+</html>
