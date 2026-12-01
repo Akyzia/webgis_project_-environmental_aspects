@@ -1,6 +1,6 @@
-# WebGIS – Projeto 1
+# Sobre o projeto
 
-Mapa interativo da área de estudo no Rio dos Porcos, feito só com os seus dados. Não depende de nenhum servidor de mapas: os arquivos ficam na pasta `dados/`, junto com a página.
+Mapa interativo da área de estudo em Balneário Arroio do Silva/SC/Brasil, feito só com dados georreferenciados produzidos por mim em SIG.
 
 ## O que tem
 
