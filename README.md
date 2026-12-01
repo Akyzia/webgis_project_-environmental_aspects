@@ -1,7 +1,5 @@
 # WebGIS – Projeto 1
 
-*English version: see the `webgis-en` folder.*
-
 Mapa interativo da área de estudo no Rio dos Porcos, feito só com os seus dados. Não depende de nenhum servidor de mapas: os arquivos ficam na pasta `dados/`, junto com a página.
 
 ## O que tem
